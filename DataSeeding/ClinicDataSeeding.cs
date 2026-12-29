@@ -17,6 +17,12 @@ namespace ClinicSystem.DataSeeding
                     dbContext.Clinics.AddRange(clinics);
                 }
 
+                if (!await dbContext.Patients.AnyAsync())
+                {
+                    var patients = LoadFromJson<Patient>(folderPath, "patients.json");
+                    dbContext.Patients.AddRange(patients);
+                }
+
                 if (dbContext.ChangeTracker.HasChanges())
                 {
                     await dbContext.SaveChangesAsync(ct);

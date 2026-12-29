@@ -1,5 +1,6 @@
 ﻿using AutoMapper;
 using ClinicSystem.DTOs.Clinic;
+using ClinicSystem.DTOs.Patient;
 using ClinicSystem.Entities;
 
 namespace ClinicSystem.Profiles
@@ -9,6 +10,7 @@ namespace ClinicSystem.Profiles
         public MappingProfile()
         {
             MapClinics();
+            MapPatients();
         }
 
         private void MapClinics()
@@ -17,6 +19,12 @@ namespace ClinicSystem.Profiles
             CreateMap<CreateClinicDto, Clinic>().ReverseMap();
             CreateMap<UpdateClinicDto, Clinic>();
         }
-      
+        private void MapPatients()
+        {
+            CreateMap<Patient, PatientDto>();
+            CreateMap<CreatePatientDto, Patient>();
+            CreateMap<UpdatePatientDto, Patient>();
+        }
+
     }
 }

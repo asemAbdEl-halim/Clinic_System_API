@@ -27,10 +27,14 @@ builder.Services.AddExceptionHandler<GlobalExceptionHandler>().AddProblemDetails
 
 
 
-builder.Services.AddScoped<IClinicService, ClinicService>();
-
 
 builder.Services.AddScoped(typeof(IGenericRepository<,>), typeof(GenericRepository<,>));
+
+
+builder.Services.AddScoped<IClinicService, ClinicService>();
+builder.Services.AddScoped<IPatientService, PatientService>();
+
+
 
 
 
