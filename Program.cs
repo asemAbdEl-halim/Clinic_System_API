@@ -1,4 +1,11 @@
+using ClinicSystem;
 using ClinicSystem.Contexts;
+using ClinicSystem.Exceptions;
+using ClinicSystem.Profiles;
+using ClinicSystem.Repositories.Classes;
+using ClinicSystem.Repositories.Interfaces;
+using ClinicSystem.Services.Classes;
+using ClinicSystem.Services.Interfaces;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -12,8 +19,24 @@ builder.Services.AddDbContext<ClinicDbContext>(config =>
 {
     config.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
 });
+builder.Services.AddAutoMapper(config =>
+{
+    config.AddProfile(new MappingProfile());
+});
+builder.Services.AddExceptionHandler<GlobalExceptionHandler>().AddProblemDetails();
+
+
+
+builder.Services.AddScoped<IClinicService, ClinicService>();
+
+
+builder.Services.AddScoped(typeof(IGenericRepository<,>), typeof(GenericRepository<,>));
+
+
 
 var app = builder.Build();
+
+await app.MigrateAndSeedAsync();
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
